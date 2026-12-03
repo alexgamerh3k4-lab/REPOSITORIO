@@ -1,0 +1,4 @@
+repository "Input, Cámara y UI/Input, Cámara y UI@6872787468511@cloud"
+  path "/"
+    br "/main"
+    co "/main"

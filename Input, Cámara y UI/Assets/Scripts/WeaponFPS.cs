@@ -10,15 +10,12 @@ public class WeaponFPS : MonoBehaviour
     [SerializeField] InputActionReference switchWeapon1;
     [SerializeField] InputActionReference switchWeapon2;
 
-    [Header("Firing Modes")]
     private enum WeaponFiringMode { RaycastWeapon, ProjectileWeapon }
     [SerializeField] WeaponFiringMode weaponFiringMode = WeaponFiringMode.RaycastWeapon;
 
-    [Header"Projectile"]
     [SerializeField] LayerMask impactLayer;
     [SerializeField] ProjectileFPS prefabProjectile;
 
-    [Header "Ammo"]
     [SerializeField, Range(25f, 100f)] float weaponRange;
     [SerializeField, Range(1f, 60f)] int magazineSize;
     [SerializeField] int ammoInInventory;

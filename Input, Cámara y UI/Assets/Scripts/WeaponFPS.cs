@@ -3,17 +3,20 @@ using System.Collections;
 using UnityEngine.InputSystem;
 public class WeaponFPS : MonoBehaviour
 {
-    private enum WeaponFiringMode { RaycastWeapon, ProjectileWeapon }
+    [SerializeField] Transform cameraOrientation;
     [Header ("InputActions")]
     [SerializeField] InputActionReference shoot;
     [SerializeField] InputActionReference reload;
     [SerializeField] InputActionReference switchWeapon1;
     [SerializeField] InputActionReference switchWeapon2;
-    [Header("WeaponFiring")]
+
+    [Header("Firing Modes")]
+    private enum WeaponFiringMode { RaycastWeapon, ProjectileWeapon }
     [SerializeField] WeaponFiringMode weaponFiringMode = WeaponFiringMode.RaycastWeapon;
+
     [Header"Projectile"]
     [SerializeField] LayerMask impactLayer;
-    [SerializeField] ProjectileFPS projectileFPS;
+    [SerializeField] ProjectileFPS prefabProjectile;
 
     [Header "Ammo"]
     [SerializeField, Range(25f, 100f)] float weaponRange;
@@ -26,7 +29,7 @@ public class WeaponFPS : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Awake()
     {
-        currentAmmo = maganizeSize;
+        currentAmmo = magazineSize;
         ShowWeaponFiringMode();
     }
 
@@ -39,7 +42,10 @@ public class WeaponFPS : MonoBehaviour
     // Update is called once per frame
     private void Update()
     {
-        
+        if(shoot.action.WasPressedThisFrame())
+        {
+            Shoot();
+        }
     }
 
     private void OnEnable()
@@ -78,6 +84,22 @@ public class WeaponFPS : MonoBehaviour
 
     private void ShootRaycast()
     {
+        bool hasImpacted = Physics.Raycast(cameraOrientation.position, cameraOrientation.forward,
+            out RaycastHit impact, weaponRange, impactLayer, QueryTriggerInteraction.Ignore);
 
+        if(hasImpacted)
+        {
+            Debug.Log("No hay ningún impacto registrado");
+            return;
+        }
+        Debug.Log("Impacto Registro");
+        Debug.DrawLine(cameraOrientation.position, cameraOrientation.forward * weaponRange, Color.red, 1f);
+        if(impact.collider.TryGetComponent(out TargetFPS target))
+        {
+            target.RegisterHit();
+        }
+
+
+    
     }
 }

@@ -5,7 +5,7 @@ using UnityEditor;
 
 public class MovementFPS : MonoBehaviour
 {
-    [SerializeField] Transform cameraOrientation;
+    [SerializeField] public Transform cameraOrientation;
     [SerializeField] float cameraIncline;
     [SerializeField] private InputActionReference move, run, look, jump;
     [SerializeField] private Camera camera;

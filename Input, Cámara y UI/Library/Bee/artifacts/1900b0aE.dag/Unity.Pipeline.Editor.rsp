@@ -639,7 +639,7 @@
 /debug:portable
 /nologo
 /RuntimeMetadataVersion:v4.0.30319
--ruleset:"F:/CLASES 2º/Input, Cámara y UI/Library/ImmutablePackage.ruleset"
+-ruleset:"F:/CLASES 2º/Input, Cámara y UI (disco duro)/Library/ImmutablePackage.ruleset"
 /nowarn:0169
 /nowarn:0649
 /nowarn:0282
